@@ -38,7 +38,7 @@ public class NovaRequisicaoActivity extends AlmoxActivity {
         dest = findViewById(R.id.actDestino);
         String[] ds = {"Linha de montagem 1", "Linha de montagem 2", "Linha de montagem 3", "Manutenção", "Expedição"};
         dest.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, ds));
-        findViewById(R.id.btnMais).setOnClickListener(v -> qty.setText(String.valueOf(parseQty() + 1)));
+        findViewById(R.id.btnMais).setOnClickListener(v -> qty.setText(String.valueOf(Math.min(LIMITE_QUANTIDADE, parseQty() + 1))));
         findViewById(R.id.btnMenos).setOnClickListener(v -> qty.setText(String.valueOf(Math.max(1, parseQty() - 1))));
         findViewById(R.id.btnTrocarItem).setOnClickListener(v -> new android.app.AlertDialog.Builder(this).setItems(new String[]{"Ler código de barras", "Escolher da lista"}, (d, w) -> {
             Intent i = new Intent(this, w == 0 ? ScannerActivity.class : ListaItensActivity.class);
@@ -67,11 +67,8 @@ public class NovaRequisicaoActivity extends AlmoxActivity {
     }
 
     int parseQty() {
-        try {
-            return Integer.parseInt(qty.getText().toString());
-        } catch (Exception e) {
-            return 1;
-        }
+        Integer valor = parseNumero(qty.getText().toString(), 1);
+        return valor == null ? 1 : valor;
     }
 
     void render() {
@@ -90,12 +87,9 @@ public class NovaRequisicaoActivity extends AlmoxActivity {
     void send() {
         qtyLayout.setError(null);
         destLayout.setError(null);
-        int n;
-        try {
-            n = Integer.parseInt(qty.getText().toString().trim());
-            if (n <= 0) throw new Exception();
-        } catch (Exception ex) {
-            qtyLayout.setError("Informe uma quantidade maior que zero.");
+        Integer n = parseNumero(qty.getText().toString(), 1);
+        if (n == null) {
+            qtyLayout.setError("Informe uma quantidade entre 1 e 1.000.000.");
             return;
         }
         if (codigo == null || AppData.RepositoryProvider.ITENS.buscar(codigo) == null) {
@@ -108,14 +102,17 @@ public class NovaRequisicaoActivity extends AlmoxActivity {
         }
         View v = findViewById(R.id.btnEnviarRequisicao);
         v.setEnabled(false);
-        AppData.Resultado<AppData.Requisicao> r = AppData.RepositoryProvider.REQUISICOES.criar(codigo, n, dest.getText().toString(), obs.getText().toString(), user);
-        v.setEnabled(true);
-        if (!r.sucesso()) {
-            snack(r.erro);
-            return;
-        }
-        snack("Requisição enviada.");
-        finish();
+        AppData.RepositoryProvider.REQUISICOES.criar(codigo, n, dest.getText().toString(), obs.getText().toString(), user, new AppData.Callback<Void>() {
+            @Override public void ok(Void ignored) {
+                v.setEnabled(true);
+                snack("Requisição enviada.");
+                finish();
+            }
+            @Override public void erro(String mensagem) {
+                v.setEnabled(true);
+                snack(mensagem);
+            }
+        });
     }
 
     @Override

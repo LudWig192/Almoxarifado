@@ -29,7 +29,7 @@ public class HomeAlmoxarifeActivity extends AlmoxActivity {
         findViewById(R.id.cardAbaixoMinimo).setOnClickListener(v -> go(AbaixoMinimoActivity.class));
         findViewById(R.id.cardUltimaRequisicao).setOnClickListener(v -> go(AtendimentoActivity.class));
         ((TextView) findViewById(R.id.tvPerfil)).setText("Almoxarife");
-        ((TextView) findViewById(R.id.tvSaudacao)).setText("Olá, " + user.nome.split(" ")[0]);
+        ((TextView) findViewById(R.id.tvSaudacao)).setText("Olá, " + user.nome.trim().split("\\s+")[0]);
         vm.requisicoes.observe(this, rs -> {
             long p = rs.stream().filter(x -> x.status == AppData.StatusRequisicao.PENDENTE).count();
             badge(R.id.tvBadgePendentes, p);
@@ -59,7 +59,6 @@ public class HomeAlmoxarifeActivity extends AlmoxActivity {
 
     void logout() {
         AppData.RepositoryProvider.AUTH.sair();
-        getSharedPreferences("almox_sessao", MODE_PRIVATE).edit().clear().apply();
         Intent i = new Intent(this, LoginActivity.class);
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(i);

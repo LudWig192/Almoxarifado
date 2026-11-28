@@ -35,6 +35,18 @@ public class CadastroItemActivity extends AlmoxActivity {
             findViewById(R.id.etSaldo).setEnabled(false);
             ((TextInputEditText) findViewById(R.id.etMinimo)).setText(String.valueOf(old.minimo));
         } else if (code != null) ((TextInputEditText) findViewById(R.id.etCodigo)).setText(code);
+        if (b != null) {
+            editando = b.getBoolean("editando", editando);
+            restoreText(R.id.etCodigo, b, "codigo");
+            restoreText(R.id.etDescricao, b, "descricao");
+            u.setText(b.getString("unidade", ""), false);
+            restoreText(R.id.etLocal, b, "local");
+            restoreText(R.id.etSaldo, b, "saldo");
+            restoreText(R.id.etMinimo, b, "minimo");
+            findViewById(R.id.etCodigo).setEnabled(!editando);
+            findViewById(R.id.etSaldo).setEnabled(!editando);
+            if (editando) ((com.google.android.material.appbar.MaterialToolbar) findViewById(R.id.toolbar)).setTitle("Editar item");
+        }
         ((TextInputLayout) findViewById(R.id.tilCodigo)).setEndIconOnClickListener(v -> {
             Intent i = new Intent(this, ScannerActivity.class);
             i.putExtra(MODO, ESCOLHER_ITEM);
@@ -49,6 +61,10 @@ public class CadastroItemActivity extends AlmoxActivity {
 
     void error(int id, String m) {
         ((TextInputLayout) findViewById(id)).setError(m);
+    }
+
+    void restoreText(int id, Bundle state, String key) {
+        ((TextInputEditText) findViewById(id)).setText(state.getString(key, ""));
     }
 
     void save() {
@@ -69,23 +85,30 @@ public class CadastroItemActivity extends AlmoxActivity {
             error(R.id.tilLocal, "Informe a localização.");
             return;
         }
-        int saldo, min;
-        try {
-            saldo = Integer.parseInt(s(R.id.etSaldo));
-            min = Integer.parseInt(s(R.id.etMinimo));
-            if (saldo < 0 || min < 0) throw new Exception();
-        } catch (Exception ex) {
-            error(R.id.tilSaldo, "Informe um número válido.");
+        Integer saldo = parseNumero(s(R.id.etSaldo), 0);
+        Integer min = parseNumero(s(R.id.etMinimo), 0);
+        if (saldo == null) {
+            error(R.id.tilSaldo, "Informe um número entre 0 e 1.000.000.");
+            return;
+        }
+        if (min == null) {
+            error(R.id.tilMinimo, "Informe um número entre 0 e 1.000.000.");
             return;
         }
         AppData.Item item = new AppData.Item(c, d, u, l, saldo, min);
-        AppData.Resultado<AppData.Item> r = AppData.RepositoryProvider.ITENS.salvar(item, editando);
-        if (!r.sucesso()) {
-            error(R.id.tilCodigo, r.erro);
-            return;
-        }
-        snack(editando ? "Item atualizado." : "Item cadastrado.");
-        finish();
+        android.view.View button = findViewById(R.id.btnSalvar);
+        button.setEnabled(false);
+        AppData.RepositoryProvider.ITENS.salvar(item, editando, new AppData.Callback<Void>() {
+            @Override public void ok(Void ignored) {
+                button.setEnabled(true);
+                snack(editando ? "Item atualizado." : "Item cadastrado.");
+                finish();
+            }
+            @Override public void erro(String mensagem) {
+                button.setEnabled(true);
+                error(R.id.tilCodigo, mensagem);
+            }
+        });
     }
 
     @Override
@@ -93,5 +116,17 @@ public class CadastroItemActivity extends AlmoxActivity {
         super.onActivityResult(r, c, d);
         if (c == RESULT_OK && d != null)
             ((TextInputEditText) findViewById(R.id.etCodigo)).setText(d.getStringExtra(CODIGO));
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putBoolean("editando", editando);
+        out.putString("codigo", s(R.id.etCodigo));
+        out.putString("descricao", s(R.id.etDescricao));
+        out.putString("unidade", ((AutoCompleteTextView) findViewById(R.id.actUnidade)).getText().toString());
+        out.putString("local", s(R.id.etLocal));
+        out.putString("saldo", s(R.id.etSaldo));
+        out.putString("minimo", s(R.id.etMinimo));
     }
 }
