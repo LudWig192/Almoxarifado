@@ -26,6 +26,10 @@ public class ListaItensActivity extends AlmoxActivity {
         setContentView(R.layout.activity_lista_itens);
         toolbar(R.id.toolbar);
         escolher = ESCOLHER_ITEM.equals(getIntent().getStringExtra(MODO));
+        if (b != null) {
+            filtro = b.getString("filtro", "TODOS");
+            escolher = b.getBoolean("escolher", escolher);
+        }
         RecyclerView rv = findViewById(R.id.rvItens);
         rv.setLayoutManager(new LinearLayoutManager(this));
         adapter = new ItemAdapter(i -> {
@@ -43,13 +47,26 @@ public class ListaItensActivity extends AlmoxActivity {
         findViewById(R.id.fabNovoItem).setOnClickListener(create);
         findViewById(R.id.btnCadastrarVazio).setOnClickListener(create);
         ((TextInputLayout) findViewById(R.id.tilBusca)).setEndIconOnClickListener(v -> scan());
-        ((ChipGroup) findViewById(R.id.chipGroupFiltro)).setOnCheckedStateChangeListener((g, ids) -> {
+        ChipGroup filters = findViewById(R.id.chipGroupFiltro);
+        if ("ZERADOS".equals(filtro)) filters.check(R.id.chipZerados);
+        else if ("ABAIXO".equals(filtro)) filters.check(R.id.chipAbaixoMinimo);
+        else filters.check(R.id.chipTodos);
+        if (b != null) ((TextInputEditText) findViewById(R.id.etBusca)).setText(b.getString("busca", ""));
+        filters.setOnCheckedStateChangeListener((g, ids) -> {
             int id = ids.isEmpty() ? R.id.chipTodos : ids.get(0);
             filtro = id == R.id.chipZerados ? "ZERADOS" : id == R.id.chipAbaixoMinimo ? "ABAIXO" : "TODOS";
             render();
         });
         ((TextInputEditText) findViewById(R.id.etBusca)).addTextChangedListener(new SimpleWatcher(this::render));
         vm.itens.observe(this, x -> render());
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putString("filtro", filtro);
+        out.putString("busca", String.valueOf(((TextInputEditText) findViewById(R.id.etBusca)).getText()));
+        out.putBoolean("escolher", escolher);
     }
 
     void scan() {

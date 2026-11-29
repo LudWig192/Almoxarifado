@@ -82,7 +82,7 @@
                 android:layout_marginTop="16dp"
                 android:text="Nenhuma requisição pendente"
                 android:textAppearance="@style/TextAppearance.Almox.Titulo"
-                android:textSize="24sp" />
+                android:textSize="22sp" />
 
             <TextView
                 android:layout_width="wrap_content"

@@ -34,7 +34,7 @@
                 android:layout_height="wrap_content"
                 android:text="Parafuso sextavado M8 x 30"
                 android:textAppearance="@style/TextAppearance.Almox.Titulo"
-                android:textSize="32sp" />
+                android:textSize="26sp" />
 
             <TextView
                 android:id="@+id/tvCodigo"
@@ -78,7 +78,7 @@
                             android:layout_height="wrap_content"
                             android:text="148"
                             android:textAppearance="@style/TextAppearance.Almox.Numero"
-                            android:textSize="44sp" />
+                            android:textSize="34sp" />
                     </LinearLayout>
 
                     <TextView
@@ -125,7 +125,7 @@
                             android:layout_height="wrap_content"
                             android:text="Caixa"
                             android:textAppearance="@style/TextAppearance.Almox.Nome"
-                            android:textSize="22sp" />
+                            android:textSize="18sp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -154,7 +154,7 @@
                             android:layout_height="wrap_content"
                             android:text="B-04"
                             android:textAppearance="@style/TextAppearance.Almox.Nome"
-                            android:textSize="22sp" />
+                            android:textSize="18sp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -183,7 +183,7 @@
                             android:layout_height="wrap_content"
                             android:text="40"
                             android:textAppearance="@style/TextAppearance.Almox.Nome"
-                            android:textSize="22sp" />
+                            android:textSize="18sp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>

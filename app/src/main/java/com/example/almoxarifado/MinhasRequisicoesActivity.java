@@ -16,12 +16,12 @@ public class MinhasRequisicoesActivity extends AlmoxActivity {
         toolbar(R.id.toolbar);
         RecyclerView rv = findViewById(R.id.rvRequisicoes);
         rv.setLayoutManager(new LinearLayoutManager(this));
-        RequisicaoAdapter a = new RequisicaoAdapter(r -> {
+        RequisicaoAdapter a = new RequisicaoAdapter((r, button) -> {
         }, true);
         rv.setAdapter(a);
         vm.requisicoes.observe(this, rs -> {
             java.util.ArrayList<AppData.Requisicao> mine = new java.util.ArrayList<>();
-            for (AppData.Requisicao r : rs) if (r.solicitanteUid.equals(user.uid)) mine.add(r);
+            for (AppData.Requisicao r : rs) if (user.uid.equals(r.solicitanteUid)) mine.add(r);
             java.util.Collections.reverse(mine);
             a.set(mine);
             rv.setVisibility(mine.isEmpty() ? View.GONE : View.VISIBLE);

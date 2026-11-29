@@ -67,11 +67,12 @@ public final class AppData {
         void cadastrar(String nome, String email, String senha, Callback<Usuario> cb);
 
         // Chamar ao abrir o app. ok(null) significa "ninguém logado".
-        void restaurarSessao(Callback<Usuario> cb);
+        void restaurar(Callback<Usuario> cb);
 
         void sair();
 
         Usuario sessao();
+
     }
 
     public interface ItemRepository {
@@ -132,8 +133,14 @@ public final class AppData {
 
         public Usuario(String i, String n, String e, Perfil p) {
             uid = i;
-            nome = n;
             email = e;
+            String nomeSeguro = n == null ? "" : n.trim();
+            if (nomeSeguro.isEmpty() && e != null && !e.trim().isEmpty()) {
+                String emailSeguro = e.trim();
+                int separador = emailSeguro.indexOf('@');
+                nomeSeguro = separador > 0 ? emailSeguro.substring(0, separador) : emailSeguro;
+            }
+            nome = nomeSeguro.isEmpty() ? "Usuário" : nomeSeguro;
             perfil = p;
         }
     }
@@ -299,74 +306,145 @@ public final class AppData {
     public static final class FirebaseAuthRepository implements AuthRepository {
         private final FirebaseAuth auth = FirebaseAuth.getInstance();
         private Usuario atual;
+        private long operacaoAuth;
 
         @Override
         public void entrar(String email, String senha, Callback<Usuario> cb) {
+            long operacao = ++operacaoAuth;
+            atual = null;
             auth.signInWithEmailAndPassword(email.trim(), senha)
-                    .addOnSuccessListener(r -> carregarUsuario(r.getUser(), cb))
-                    .addOnFailureListener(e -> cb.erro(traduzir(e)));
+                    .addOnSuccessListener(r -> {
+                        FirebaseUser usuario = r.getUser();
+                        if (usuario == null || operacao != operacaoAuth) return;
+                        carregarUsuario(usuario, operacao, cb);
+                    })
+                    .addOnFailureListener(e -> {
+                        if (operacao == operacaoAuth) cb.erro(traduzir(e));
+                    });
         }
 
         @Override
         public void cadastrar(String nome, String email, String senha, Callback<Usuario> cb) {
+            long operacao = ++operacaoAuth;
+            atual = null;
             String emailLimpo = email.trim().toLowerCase(Locale.ROOT);
             auth.createUserWithEmailAndPassword(emailLimpo, senha)
                     .addOnSuccessListener(r -> {
-                        String uid = r.getUser().getUid();
+                        FirebaseUser usuario = r.getUser();
+                        if (usuario == null || operacao != operacaoAuth) return;
+                        String uid = usuario.getUid();
                         Map<String, Object> dados = new HashMap<>();
                         dados.put("nome", nome);
                         dados.put("email", emailLimpo);
                         // sem "perfil", de propósito
                         db().collection("usuarios").document(uid).set(dados)
                                 .addOnSuccessListener(v -> {
+                                    if (!sessaoAtual(operacao, usuario)) return;
                                     auth.signOut(); // sem perfil, não fica logado
                                     atual = null;
                                     cb.ok(new Usuario(uid, nome, emailLimpo, null));
                                 })
-                                .addOnFailureListener(e -> cb.erro("Erro ao salvar usuário. Tente novamente."));
+                                .addOnFailureListener(e -> {
+                                    if (!sessaoAtual(operacao, usuario)) return;
+                                    auth.signOut();
+                                    atual = null;
+                                    cb.erro("A conta foi criada, mas não foi possível salvar o documento usuario. Entre com essa conta novamente para tentar recuperar o cadastro.");
+                                });
                     })
-                    .addOnFailureListener(e -> cb.erro(traduzir(e)));
+                    .addOnFailureListener(e -> {
+                        if (operacao == operacaoAuth) cb.erro(traduzir(e));
+                    });
         }
 
         @Override
-        public void restaurarSessao(Callback<Usuario> cb) {
+        public void restaurar(Callback<Usuario> cb) {
             FirebaseUser u = auth.getCurrentUser();
             if (u == null) {
                 cb.ok(null);
                 return;
             }
-            carregarUsuario(u, cb);
+            carregarUsuario(u, operacaoAuth, cb);
         }
 
         // Lê usuarios/{uid}; sem perfil válido, desloga e avisa.
-        private void carregarUsuario(FirebaseUser u, Callback<Usuario> cb) {
+        private void carregarUsuario(FirebaseUser u, long operacao, Callback<Usuario> cb) {
             db().collection("usuarios").document(u.getUid()).get()
                     .addOnSuccessListener(doc -> {
+                        if (!sessaoAtual(operacao, u)) return;
+                        if (!doc.exists()) {
+                            criarDocumentoBase(u, operacao, cb);
+                            return;
+                        }
                         Perfil perfil = null;
                         try {
                             String p = doc.getString("perfil");
-                            if (p != null) perfil = Perfil.valueOf(p);
+                            if (p != null) perfil = Perfil.valueOf(p.trim().toUpperCase(Locale.ROOT));
                         } catch (IllegalArgumentException ignorado) {
                             // valor inválido conta como "sem perfil"
                         }
                         if (perfil == null) {
                             auth.signOut();
                             atual = null;
-                            cb.erro("Seu usuário ainda não tem perfil. Procure o responsável.");
+                            cb.erro("O campo perfil está vazio ou inválido. Peça ao responsável para conferir ALMOXARIFE ou SOLICITANTE.");
                             return;
                         }
                         atual = new Usuario(u.getUid(), doc.getString("nome"), doc.getString("email"), perfil);
                         cb.ok(atual);
                     })
                     .addOnFailureListener(e -> {
+                        if (!sessaoAtual(operacao, u)) return;
                         auth.signOut();
                         atual = null;
-                        cb.erro("Erro ao ler o perfil. Tente novamente.");
+                        cb.erro(erroFirestore(e));
                     });
+        }
+
+        private void criarDocumentoBase(FirebaseUser u, long operacao, Callback<Usuario> cb) {
+            String email = u.getEmail() == null ? "" : u.getEmail().trim().toLowerCase(Locale.ROOT);
+            String nome = u.getDisplayName();
+            if (nome == null || nome.trim().isEmpty()) {
+                int separador = email.indexOf('@');
+                nome = separador > 0 ? email.substring(0, separador) : "Usuário";
+            }
+            Map<String, Object> dados = new HashMap<>();
+            dados.put("nome", nome.trim());
+            dados.put("email", email);
+            db().collection("usuarios").document(u.getUid()).set(dados)
+                    .addOnSuccessListener(v -> {
+                        if (!sessaoAtual(operacao, u)) return;
+                        auth.signOut();
+                        atual = null;
+                        cb.erro("Cadastro recuperado. Peça ao responsável para definir seu perfil e entre novamente.");
+                    })
+                    .addOnFailureListener(e -> {
+                        if (!sessaoAtual(operacao, u)) return;
+                        auth.signOut();
+                        atual = null;
+                        cb.erro(erroFirestore(e));
+                    });
+        }
+
+        private String erroFirestore(Exception e) {
+            if (e instanceof FirebaseFirestoreException
+                    && ((FirebaseFirestoreException) e).getCode() == FirebaseFirestoreException.Code.PERMISSION_DENIED)
+                return "O Firebase não autorizou a gravação em usuarios/{uid}. Confira as regras publicadas.";
+            if (e instanceof FirebaseFirestoreException
+                    && ((FirebaseFirestoreException) e).getCode() == FirebaseFirestoreException.Code.UNAVAILABLE)
+                return "Sem conexão com o Firestore. Verifique a internet e tente novamente.";
+            return "Não foi possível salvar ou ler o cadastro no Firestore. Tente novamente.";
+        }
+
+        private boolean sessaoAtual(long operacao, FirebaseUser usuario) {
+            FirebaseUser logado = auth.getCurrentUser();
+            return operacao == operacaoAuth
+                    && usuario != null
+                    && logado != null
+                    && usuario.getUid().equals(logado.getUid());
         }
 
         @Override
         public void sair() {
+            operacaoAuth++;
             auth.signOut();
             atual = null;
         }
