@@ -13,7 +13,7 @@ Aplicativo Android (Java) para controle de estoque de um almoxarifado, com sincr
 
 ## Problema
 
-Em um almoxarife, o controle de estoque feito de forma manual gera erros de saldo, pedidos sem registro e falta de rastreio de quem retirou o material. O solicitante não sabe se o item está disponível, e o almoxarife não tem um histórico confiável das entradas e saídas.
+Em um almoxarifado, o controle de estoque feito de forma manual gera erros de saldo, pedidos sem registro e falta de rastreio de quem retirou o material. O solicitante não sabe se o item está disponível, e o almoxarife não tem um histórico confiável das entradas e saídas.
 
 O aplicativo resolve isso com dois perfis:
 
@@ -27,42 +27,44 @@ O saldo só muda por meio de **entradas** e **atendimentos**, ambos gravados em 
 <table>
   <tr>
     <td align="center" width="33%">
-      <img src="https://github.com/user-attachments/assets/0b2e4e3b-bc7d-4677-b67c-b9550728992d" alt="Login" width="200"><br>
+      <img src="docs/screenshots/login.png" alt="Login" width="200"><br>
       <sub><b>Login</b></sub>
     </td>
     <td align="center" width="33%">
-      <img src="https://github.com/user-attachments/assets/c662d931-a083-42c4-a8e7-ac26e7dd4376" alt="Home do almoxarife" width="200"><br>
+      <img src="docs/screenshots/home-almoxarife.png" alt="Home do almoxarife" width="200"><br>
       <sub><b>Home do almoxarife</b></sub>
     </td>
     <td align="center" width="33%">
-      <img src="https://github.com/user-attachments/assets/1869e299-8461-4424-b28a-11a2aaba157f" alt="Lista de itens" width="200"><br>
+      <img src="docs/screenshots/lista-itens.png" alt="Lista de itens" width="200"><br>
       <sub><b>Lista de itens</b></sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
-      <img src="https://github.com/user-attachments/assets/74279445-cd69-4f81-9a80-8ba1a0af41d6" alt="Leitor de código de barras" width="200"><br>
+      <img src="docs/screenshots/leitor-codigo-barras.png" alt="Leitor de código de barras" width="200"><br>
       <sub><b>Leitor de código de barras</b></sub>
     </td>
     <td align="center" width="33%">
-      <img src="https://github.com/user-attachments/assets/e75270a2-efa8-49c6-b13a-cbd25b3fff99" alt="Ficha do item" width="200"><br>
+      <img src="docs/screenshots/ficha-item.png" alt="Ficha do item" width="200"><br>
       <sub><b>Ficha do item</b></sub>
     </td>
     <td align="center" width="33%">
-      <img src="https://github.com/user-attachments/assets/c37afd8f-b489-4b23-9bd5-d63c697733c5" alt="Atendimento de requisições" width="200"><br>
-      <sub><b>Atendimento de requisições</b></sub>
+      <img src="docs/screenshots/nova-requisicao.png" alt="Nova requisição" width="200"><br>
+      <sub><b>Nova requisição</b></sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
-      <img src="https://github.com/user-attachments/assets/4fff03da-ced3-428c-8794-6e957f503720" alt="Item abaixo do mínimo" width="200"><br>
+      <img src="docs/screenshots/atendimento-requisicoes.png" alt="Atendimento de requisições" width="200"><br>
+      <sub><b>Atendimento de requisições</b></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/item-abaixo-minimo.png" alt="Item abaixo do mínimo" width="200"><br>
       <sub><b>Item abaixo do mínimo</b></sub>
     </td>
     <td width="33%">&nbsp;</td>
-    <td width="33%">&nbsp;</td>
   </tr>
 </table>
-
 
 ## Tecnologias
 
@@ -109,10 +111,10 @@ dependencies {
 
 O cadastro pelo aplicativo **não define perfil**: quem se cadastra fica sem acesso até receber um perfil manualmente. Por isso as contas abaixo são criadas pelo console.
 
-| Perfil | E-mail | 
+| Perfil | E-mail |
 |---|---|
 | Almoxarife | `almoxarife.teste@gmail.com` |
-| Solicitante | `solicitante.teste@gmail.com` | 
+| Solicitante | `solicitante.teste@gmail.com` |
 
 Para criar cada conta:
 
@@ -183,7 +185,7 @@ As regras garantem que só o almoxarife altera o saldo, que ele nunca fica negat
 
 ## Vídeo da demonstração
 
-Link do video: https://youtube.com/shorts/HszlbVVMsjg?is=z9DUg8sLx9QTkODF
+[Assistir à demonstração no YouTube](https://youtube.com/shorts/HszlbVVMsjg)
 
 ---
 
