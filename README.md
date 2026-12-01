@@ -27,39 +27,39 @@ O saldo só muda por meio de **entradas** e **atendimentos**, ambos gravados em 
 <table>
   <tr>
     <td align="center" width="33%">
-      <img src="docs/screenshots/login.png" alt="Login" width="200"><br>
+      <img src="Fotos/01%20Login.png" alt="Login" width="200"><br>
       <sub><b>Login</b></sub>
     </td>
     <td align="center" width="33%">
-      <img src="docs/screenshots/home-almoxarife.png" alt="Home do almoxarife" width="200"><br>
+      <img src="Fotos/02%20Home%20do%20almoxarife.png" alt="Home do almoxarife" width="200"><br>
       <sub><b>Home do almoxarife</b></sub>
     </td>
     <td align="center" width="33%">
-      <img src="docs/screenshots/lista-itens.png" alt="Lista de itens" width="200"><br>
+      <img src="Fotos/03%20Lista%20de%20itens.png" alt="Lista de itens" width="200"><br>
       <sub><b>Lista de itens</b></sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
-      <img src="docs/screenshots/leitor-codigo-barras.png" alt="Leitor de código de barras" width="200"><br>
+      <img src="Fotos/04%20Leitor%20de%20c%C3%B3digo.png" alt="Leitor de código de barras" width="200"><br>
       <sub><b>Leitor de código de barras</b></sub>
     </td>
     <td align="center" width="33%">
-      <img src="docs/screenshots/ficha-item.png" alt="Ficha do item" width="200"><br>
+      <img src="Fotos/05%20Ficha%20do%20item.png" alt="Ficha do item" width="200"><br>
       <sub><b>Ficha do item</b></sub>
     </td>
     <td align="center" width="33%">
-      <img src="docs/screenshots/nova-requisicao.png" alt="Nova requisição" width="200"><br>
+      <img src="Fotos/06%20Nova%20requisi%C3%A7%C3%A3o.png" alt="Nova requisição" width="200"><br>
       <sub><b>Nova requisição</b></sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
-      <img src="docs/screenshots/atendimento-requisicoes.png" alt="Atendimento de requisições" width="200"><br>
+      <img src="Fotos/07%20Atendimento.png" alt="Atendimento de requisições" width="200"><br>
       <sub><b>Atendimento de requisições</b></sub>
     </td>
     <td align="center" width="33%">
-      <img src="docs/screenshots/item-abaixo-minimo.png" alt="Item abaixo do mínimo" width="200"><br>
+      <img src="Fotos/08%20Abaixo%20do%20m%C3%ADnimo.png" alt="Item abaixo do mínimo" width="200"><br>
       <sub><b>Item abaixo do mínimo</b></sub>
     </td>
     <td width="33%">&nbsp;</td>
