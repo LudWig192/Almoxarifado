@@ -41,7 +41,7 @@ public class FichaItemActivity extends AlmoxActivity {
         ad = new MovimentoAdapter();
         rv.setAdapter(ad);
         vm.itens.observe(this, x -> render());
-        vm.movimentos.observe(this, x -> ad.set(AppData.RepositoryProvider.MOVIMENTOS.porItem(codigo).subList(0, Math.min(3, AppData.RepositoryProvider.MOVIMENTOS.porItem(codigo).size()))));
+        AppData.RepositoryProvider.MOVIMENTOS.observarPorItem(codigo, 3).observe(this, ad::set);
     }
 
     void render() {

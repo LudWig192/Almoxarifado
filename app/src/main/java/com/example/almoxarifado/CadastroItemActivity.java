@@ -79,13 +79,18 @@ public class CadastroItemActivity extends AlmoxActivity {
             return;
         }
         AppData.Item item = new AppData.Item(c, d, u, l, saldo, min);
-        AppData.Resultado<AppData.Item> r = AppData.RepositoryProvider.ITENS.salvar(item, editando);
-        if (!r.sucesso()) {
-            error(R.id.tilCodigo, r.erro);
-            return;
-        }
-        snack(editando ? "Item atualizado." : "Item cadastrado.");
-        finish();
+        android.view.View button = findViewById(R.id.btnSalvar);
+        button.setEnabled(false);
+        AppData.RepositoryProvider.ITENS.salvar(item, editando, new AppData.Callback<Void>() {
+            @Override public void ok(Void ignored) {
+                snack(editando ? "Item atualizado." : "Item cadastrado.");
+                finish();
+            }
+            @Override public void erro(String mensagem) {
+                button.setEnabled(true);
+                error(R.id.tilCodigo, mensagem);
+            }
+        });
     }
 
     @Override

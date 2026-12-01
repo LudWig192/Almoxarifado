@@ -16,8 +16,7 @@ public class MinhasRequisicoesActivity extends AlmoxActivity {
         toolbar(R.id.toolbar);
         RecyclerView rv = findViewById(R.id.rvRequisicoes);
         rv.setLayoutManager(new LinearLayoutManager(this));
-        RequisicaoAdapter a = new RequisicaoAdapter(r -> {
-        }, true);
+        RequisicaoAdapter a = new RequisicaoAdapter((r, concluir) -> concluir.run(), true);
         rv.setAdapter(a);
         vm.requisicoes.observe(this, rs -> {
             java.util.ArrayList<AppData.Requisicao> mine = new java.util.ArrayList<>();

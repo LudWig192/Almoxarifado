@@ -150,18 +150,18 @@
     <style name="TextAppearance.Almox.Titulo">
         <item name="android:fontFamily">sans-serif-condensed</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textSize">28sp</item>
+        <item name="android:textSize">26sp</item>
     </style>
     <style name="TextAppearance.Almox.Secao">
         <item name="android:fontFamily">sans-serif-condensed</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textSize">20sp</item>
+        <item name="android:textSize">19sp</item>
         <item name="android:textColor">@color/aco</item>
     </style>
     <style name="TextAppearance.Almox.Nome">
         <item name="android:fontFamily">sans-serif-condensed</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textSize">20sp</item>
+        <item name="android:textSize">19sp</item>
     </style>
     <style name="TextAppearance.Almox.Corpo">
         <item name="android:textSize">16sp</item>

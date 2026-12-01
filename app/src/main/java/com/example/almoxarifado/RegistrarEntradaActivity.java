@@ -72,13 +72,18 @@ public class RegistrarEntradaActivity extends AlmoxActivity {
             snack("Selecione um item.");
             return;
         }
-        findViewById(R.id.btnRegistrar).setEnabled(false);
-        AppData.Resultado<AppData.Item> r = AppData.RepositoryProvider.ITENS.entrada(codigo, n, user, obs.getText().toString());
-        findViewById(R.id.btnRegistrar).setEnabled(true);
-        if (r.sucesso()) {
-            snack("Entrada registrada.");
-            finish();
-        } else snack(r.erro);
+        android.view.View button = findViewById(R.id.btnRegistrar);
+        button.setEnabled(false);
+        AppData.RepositoryProvider.ITENS.entrada(codigo, n, user, obs.getText().toString().trim(), new AppData.Callback<Void>() {
+            @Override public void ok(Void ignored) {
+                snack("Entrada registrada.");
+                finish();
+            }
+            @Override public void erro(String mensagem) {
+                button.setEnabled(true);
+                snack(mensagem);
+            }
+        });
     }
 
     @Override

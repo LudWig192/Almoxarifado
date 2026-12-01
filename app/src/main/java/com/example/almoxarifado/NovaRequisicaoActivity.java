@@ -10,6 +10,8 @@ import android.widget.TextView;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
+import java.util.Locale;
+
 public class NovaRequisicaoActivity extends AlmoxActivity {
     TextView itemName, itemLocal, saldoInfo;
     TextInputLayout qtyLayout, destLayout;
@@ -84,7 +86,7 @@ public class NovaRequisicaoActivity extends AlmoxActivity {
         }
         itemName.setText(i.descricao);
         itemLocal.setText(location(i));
-        saldoInfo.setText("Saldo disponível: " + i.saldo + " " + i.unidade.toLowerCase());
+        saldoInfo.setText("Saldo disponível: " + i.saldo + " " + i.unidade.toLowerCase(Locale.ROOT));
     }
 
     void send() {
@@ -108,14 +110,16 @@ public class NovaRequisicaoActivity extends AlmoxActivity {
         }
         View v = findViewById(R.id.btnEnviarRequisicao);
         v.setEnabled(false);
-        AppData.Resultado<AppData.Requisicao> r = AppData.RepositoryProvider.REQUISICOES.criar(codigo, n, dest.getText().toString(), obs.getText().toString(), user);
-        v.setEnabled(true);
-        if (!r.sucesso()) {
-            snack(r.erro);
-            return;
-        }
-        snack("Requisição enviada.");
-        finish();
+        AppData.RepositoryProvider.REQUISICOES.criar(codigo, n, dest.getText().toString().trim(), obs.getText().toString().trim(), user, new AppData.Callback<Void>() {
+            @Override public void ok(Void ignored) {
+                snack("Requisição enviada.");
+                finish();
+            }
+            @Override public void erro(String mensagem) {
+                v.setEnabled(true);
+                snack(mensagem);
+            }
+        });
     }
 
     @Override

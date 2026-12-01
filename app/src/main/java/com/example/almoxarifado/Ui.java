@@ -3,6 +3,8 @@ package com.example.almoxarifado;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -22,6 +24,18 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+
+class SimpleWatcher implements TextWatcher {
+    private final Runnable onChange;
+
+    SimpleWatcher(Runnable onChange) {
+        this.onChange = onChange;
+    }
+
+    @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+    @Override public void onTextChanged(CharSequence s, int start, int before, int count) { onChange.run(); }
+    @Override public void afterTextChanged(Editable s) { }
+}
 
 class StatusChipHelper {
     static void aplicar(TextView t, AppData.StatusEstoque s) {
@@ -196,6 +210,7 @@ class RequisicaoAdapter extends RecyclerView.Adapter<RequisicaoAdapter.H> {
         h.status.setTextColor(h.item.getResources().getColor(r.status == AppData.StatusRequisicao.PENDENTE ? R.color.pendente_texto : R.color.branco, h.item.getContext().getTheme()));
         h.box.setVisibility(solicitante ? View.GONE : View.VISIBLE);
         h.button.setVisibility(solicitante ? View.GONE : View.VISIBLE);
+        h.button.setEnabled(true);
         h.pedido.setText(String.valueOf(r.quantidade));
         h.saldo.setText(String.valueOf(i == null ? 0 : i.saldo));
         if (i != null && i.saldo < r.quantidade) {
@@ -205,6 +220,7 @@ class RequisicaoAdapter extends RecyclerView.Adapter<RequisicaoAdapter.H> {
         }
         h.button.setOnClickListener(v -> {
             h.button.setEnabled(false);
+            click.requisicao(r, () -> h.button.setEnabled(true));
         });
     }
 
@@ -213,6 +229,7 @@ class RequisicaoAdapter extends RecyclerView.Adapter<RequisicaoAdapter.H> {
     }
 
     interface Click {
+        void requisicao(AppData.Requisicao requisicao, Runnable concluir);
     }
 
     static class H extends RecyclerView.ViewHolder {

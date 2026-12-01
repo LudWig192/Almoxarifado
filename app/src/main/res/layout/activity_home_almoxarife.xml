@@ -46,7 +46,7 @@
                         android:layout_height="wrap_content"
                         android:text="Olá, Marcos"
                         android:textAppearance="@style/TextAppearance.Almox.Titulo"
-                        android:textSize="30sp" />
+                        android:textSize="28sp" />
 
                     <TextView
                         android:id="@+id/tvSetor"
@@ -73,7 +73,7 @@
                 android:layout_height="72dp"
                 android:layout_marginTop="20dp"
                 android:text="Ler código de barras"
-                android:textSize="19sp"
+                android:textSize="18sp"
                 app:cornerRadius="12dp"
                 app:icon="@drawable/ic_scan"
                 app:iconSize="32dp" />
@@ -118,7 +118,7 @@
                             android:layout_height="wrap_content"
                             android:text="Itens"
                             android:textAppearance="@style/TextAppearance.Almox.Nome"
-                            android:textSize="22sp" />
+                            android:textSize="19sp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -154,7 +154,7 @@
                             android:layout_height="wrap_content"
                             android:text="Registrar entrada"
                             android:textAppearance="@style/TextAppearance.Almox.Nome"
-                            android:textSize="22sp" />
+                            android:textSize="19sp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
@@ -203,7 +203,8 @@
                                 android:layout_height="wrap_content"
                                 android:text="Requisições pendentes"
                                 android:textAppearance="@style/TextAppearance.Almox.Nome"
-                                android:textSize="22sp" />
+                                android:maxLines="2"
+                                android:textSize="19sp" />
                         </LinearLayout>
 
                         <TextView
@@ -258,7 +259,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="Abaixo do mínimo"
                                 android:textAppearance="@style/TextAppearance.Almox.Nome"
-                                android:textSize="22sp" />
+                                android:textSize="19sp" />
                         </LinearLayout>
 
                         <TextView

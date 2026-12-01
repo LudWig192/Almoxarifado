@@ -20,18 +20,22 @@ public class AtendimentoActivity extends AlmoxActivity {
         toolbar(R.id.toolbar);
         RecyclerView rv = findViewById(R.id.rvRequisicoes);
         rv.setLayoutManager(new LinearLayoutManager(this));
-        ad = new RequisicaoAdapter(r -> {
-            AppData.Resultado<AppData.Requisicao> x = AppData.RepositoryProvider.REQUISICOES.atender(r.id, user);
-            if (x.sucesso()) snack("Requisição atendida.");
-            else if (x.erro.startsWith("Saldo insuficiente|")) {
-                String[] p = x.erro.split("\\|", 2);
-                ((TextView) findViewById(R.id.tvErroTitulo)).setText(p[0]);
-                ((TextView) findViewById(R.id.tvErroMensagem)).setText(p[1]);
-                View c = findViewById(R.id.cardErro);
-                c.setVisibility(View.VISIBLE);
-                handler.removeCallbacksAndMessages(null);
-                handler.postDelayed(() -> c.setVisibility(View.GONE), 5000);
-            } else snack(x.erro);
+        ad = new RequisicaoAdapter((r, concluir) -> {
+            AppData.RepositoryProvider.REQUISICOES.atender(r.id, user, new AppData.Callback<Void>() {
+                @Override public void ok(Void ignored) { concluir.run(); snack("Requisição atendida."); }
+                @Override public void erro(String mensagem) {
+                    concluir.run();
+                    if (mensagem.startsWith("Saldo insuficiente|")) {
+                        String[] p = mensagem.split("\\|", 2);
+                        ((TextView) findViewById(R.id.tvErroTitulo)).setText(p[0]);
+                        ((TextView) findViewById(R.id.tvErroMensagem)).setText(p[1]);
+                        View c = findViewById(R.id.cardErro);
+                        c.setVisibility(View.VISIBLE);
+                        handler.removeCallbacksAndMessages(null);
+                        handler.postDelayed(() -> c.setVisibility(View.GONE), 5000);
+                    } else snack(mensagem);
+                }
+            });
         }, false);
         rv.setAdapter(ad);
         vm.requisicoes.observe(this, rs -> {

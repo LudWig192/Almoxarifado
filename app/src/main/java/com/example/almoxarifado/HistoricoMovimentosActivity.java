@@ -26,8 +26,7 @@ public class HistoricoMovimentosActivity extends AlmoxActivity {
         rv.setLayoutManager(new LinearLayoutManager(this));
         MovimentoAdapter a = new MovimentoAdapter();
         rv.setAdapter(a);
-        vm.movimentos.observe(this, x -> {
-            java.util.List<AppData.Movimento> m = AppData.RepositoryProvider.MOVIMENTOS.porItem(code);
+        AppData.RepositoryProvider.MOVIMENTOS.observarPorItem(code, 0).observe(this, m -> {
             a.set(m);
             rv.setVisibility(m.isEmpty() ? View.GONE : View.VISIBLE);
             findViewById(R.id.layoutVazio).setVisibility(m.isEmpty() ? View.VISIBLE : View.GONE);
