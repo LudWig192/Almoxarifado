@@ -183,7 +183,7 @@ As regras garantem que só o almoxarife altera o saldo, que ele nunca fica negat
 
 ## Vídeo da demonstração
 
-Link (não listado): _cole aqui o link do vídeo_
+Link (não listado):https://youtube.com/shorts/HszlbVVMsjg?is=z9DUg8sLx9QTkODF
 
 ---
 
