@@ -2,7 +2,6 @@ package com.example.almoxarifado;
 
 import android.os.Bundle;
 import android.util.Patterns;
-import android.widget.Toast;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.snackbar.Snackbar;
@@ -19,7 +18,6 @@ public class CadastroContaActivity extends AlmoxActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_cadastro_conta);
         toolbar(R.id.toolbar);
-
         nomeLayout = findViewById(R.id.tilNome);
         emailLayout = findViewById(R.id.tilEmail);
         senhaLayout = findViewById(R.id.tilSenha);
@@ -29,6 +27,12 @@ public class CadastroContaActivity extends AlmoxActivity {
         senha = findViewById(R.id.etSenha);
         confirmar = findViewById(R.id.etConfirmar);
         criar = findViewById(R.id.btnCriar);
+        if (savedInstanceState != null) {
+            nome.setText(savedInstanceState.getString("nome", ""));
+            email.setText(savedInstanceState.getString("email", ""));
+            senha.setText(savedInstanceState.getString("senha", ""));
+            confirmar.setText(savedInstanceState.getString("confirmar", ""));
+        }
         criar.setOnClickListener(v -> cadastrar());
     }
 
@@ -37,17 +41,15 @@ public class CadastroContaActivity extends AlmoxActivity {
         emailLayout.setError(null);
         senhaLayout.setError(null);
         confirmarLayout.setError(null);
-
-        String nomeTexto = texto(nome);
-        String emailTexto = texto(email);
-        String senhaTexto = textoBruto(senha);
-        String confirmarTexto = textoBruto(confirmar);
-
+        String nomeTexto = texto(nome, true);
+        String emailTexto = texto(email, true);
+        String senhaTexto = texto(senha, false);
+        String confirmarTexto = texto(confirmar, false);
         if (nomeTexto.isEmpty()) {
             nomeLayout.setError("Informe seu nome.");
             return;
         }
-        if (emailTexto.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(emailTexto).matches()) {
+        if (!Patterns.EMAIL_ADDRESS.matcher(emailTexto).matches()) {
             emailLayout.setError("Informe um e-mail válido.");
             return;
         }
@@ -59,29 +61,32 @@ public class CadastroContaActivity extends AlmoxActivity {
             confirmarLayout.setError("As senhas não coincidem.");
             return;
         }
-
         criar.setEnabled(false);
         AppData.RepositoryProvider.AUTH.cadastrar(nomeTexto, emailTexto, senhaTexto, new AppData.Callback<AppData.Usuario>() {
-            @Override
-            public void ok(AppData.Usuario usuario) {
-                Toast.makeText(CadastroContaActivity.this,
-                        "Conta criada. Aguarde a liberação do seu perfil para entrar.", Toast.LENGTH_LONG).show();
-                finish();
+            @Override public void ok(AppData.Usuario usuario) {
+                criar.setEnabled(true);
+                new androidx.appcompat.app.AlertDialog.Builder(CadastroContaActivity.this)
+                        .setMessage("Conta criada. Aguarde a liberação do seu perfil pelo administrador.")
+                        .setPositiveButton("Voltar ao login", (dialog, which) -> finish())
+                        .show();
             }
-
-            @Override
-            public void erro(String mensagem) {
+            @Override public void erro(String mensagem) {
                 criar.setEnabled(true);
                 Snackbar.make(findViewById(android.R.id.content), mensagem, Snackbar.LENGTH_LONG).show();
             }
         });
     }
 
-    private String texto(TextInputEditText campo) {
-        return campo.getText() == null ? "" : campo.getText().toString().trim();
+    private String texto(TextInputEditText campo, boolean trim) {
+        String valor = campo.getText() == null ? "" : campo.getText().toString();
+        return trim ? valor.trim() : valor;
     }
 
-    private String textoBruto(TextInputEditText campo) {
-        return campo.getText() == null ? "" : campo.getText().toString();
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putString("nome", texto(nome, true));
+        out.putString("email", texto(email, true));
+        out.putString("senha", texto(senha, false));
+        out.putString("confirmar", texto(confirmar, false));
     }
 }

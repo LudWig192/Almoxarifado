@@ -65,7 +65,7 @@
             android:text="Aponte para o código de barras da embalagem"
             android:textAppearance="@style/TextAppearance.Almox.Secao"
             android:textColor="@color/branco"
-            android:textSize="22sp" />
+            android:textSize="18sp" />
 
         <TextView
             android:layout_width="match_parent"

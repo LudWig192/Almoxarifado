@@ -49,8 +49,19 @@ class StatusChipHelper {
 
 abstract class AlmoxActivity extends AppCompatActivity {
     static final String CODIGO = "CODIGO", MODO = "MODO", ESCOLHER_ITEM = "ESCOLHER_ITEM", ABRIR_FICHA = "ABRIR_FICHA";
+    static final int LIMITE_QUANTIDADE = 1_000_000;
     AppData.AlmoxViewModel vm;
     AppData.Usuario user;
+
+    static Integer parseNumero(String texto, int minimo) {
+        if (texto == null || texto.trim().isEmpty()) return null;
+        try {
+            int valor = Integer.parseInt(texto.trim());
+            return valor >= minimo && valor <= LIMITE_QUANTIDADE ? valor : null;
+        } catch (NumberFormatException ignorado) {
+            return null;
+        }
+    }
 
     static String location(AppData.Item i) {
         return "PRATELEIRA " + i.local + " · " + i.unidade;
@@ -65,6 +76,9 @@ abstract class AlmoxActivity extends AppCompatActivity {
         super.onCreate(b);
         vm = new ViewModelProvider(this).get(AppData.AlmoxViewModel.class);
         user = AppData.RepositoryProvider.AUTH.sessao();
+        if (user != null && user.perfil == AppData.Perfil.SOLICITANTE) {
+            vm.requisicoes = AppData.RepositoryProvider.REQUISICOES.observarDoSolicitante(user.uid);
+        }
     }
 
     void toolbar(int id) {

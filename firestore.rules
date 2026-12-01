@@ -1,0 +1,87 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function hasProfile(profile) {
+      return signedIn()
+          && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.perfil == profile;
+    }
+
+    function almoxarife() {
+      return hasProfile('ALMOXARIFE');
+    }
+
+    function solicitante() {
+      return hasProfile('SOLICITANTE');
+    }
+
+    match /usuarios/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn()
+          && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['nome', 'email']);
+      allow update: if signedIn()
+          && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nome', 'email'])
+          && request.resource.data.perfil == resource.data.perfil;
+      allow delete: if false;
+    }
+
+    match /itens/{codigoBarras} {
+      allow read: if signedIn();
+      allow create: if almoxarife()
+          && request.resource.data.keys().hasOnly([
+            'codigoBarras', 'descricao', 'unidade', 'local', 'saldo', 'minimo'
+          ])
+          && request.resource.data.codigoBarras == codigoBarras
+          && request.resource.data.saldo is int
+          && request.resource.data.saldo >= 0
+          && request.resource.data.minimo is int
+          && request.resource.data.minimo >= 0;
+      allow update: if almoxarife()
+          && request.resource.data.saldo is int
+          && request.resource.data.saldo >= 0
+          && request.resource.data.minimo is int
+          && request.resource.data.minimo >= 0;
+      allow delete: if false;
+    }
+
+    match /requisicoes/{id} {
+      allow read: if almoxarife()
+          || (signedIn() && resource.data.solicitanteUid == request.auth.uid);
+      allow create: if solicitante()
+          && request.resource.data.keys().hasOnly([
+            'itemId', 'itemDescricao', 'quantidade', 'destino', 'observacao',
+            'solicitanteUid', 'solicitanteNome', 'status', 'data'
+          ])
+          && request.resource.data.solicitanteUid == request.auth.uid
+          && request.resource.data.status == 'PENDENTE'
+          && request.resource.data.quantidade is int
+          && request.resource.data.quantidade > 0;
+      allow update: if almoxarife()
+          && resource.data.status == 'PENDENTE'
+          && request.resource.data.status == 'ATENDIDA'
+          && request.resource.data.atendidoPorUid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'status', 'atendidoPorUid', 'atendidoEm'
+          ]);
+      allow delete: if false;
+    }
+
+    match /movimentos/{id} {
+      allow read: if almoxarife();
+      allow create: if almoxarife()
+          && request.resource.data.keys().hasOnly([
+            'itemId', 'tipo', 'quantidade', 'uid', 'usuarioNome', 'destino', 'data'
+          ])
+          && request.resource.data.tipo in ['ENTRADA', 'SAIDA']
+          && request.resource.data.quantidade is int
+          && request.resource.data.quantidade > 0
+          && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+  }
+}

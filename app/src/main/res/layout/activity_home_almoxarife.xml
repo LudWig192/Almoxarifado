@@ -46,7 +46,7 @@
                         android:layout_height="wrap_content"
                         android:text="Olá, Marcos"
                         android:textAppearance="@style/TextAppearance.Almox.Titulo"
-                        android:textSize="28sp" />
+                        android:textSize="26sp" />
 
                     <TextView
                         android:id="@+id/tvSetor"
@@ -54,7 +54,7 @@
                         android:layout_height="wrap_content"
                         android:text="Turno da tarde · Almoxarifado central"
                         android:textAppearance="@style/TextAppearance.Almox.Detalhe"
-                        android:textSize="15sp" />
+                        android:textSize="14sp" />
                 </LinearLayout>
 
                 <TextView
@@ -70,13 +70,13 @@
                 android:id="@+id/btnLerCodigo"
                 style="@style/Widget.Almox.Button.Accent"
                 android:layout_width="match_parent"
-                android:layout_height="72dp"
+                android:layout_height="64dp"
                 android:layout_marginTop="20dp"
                 android:text="Ler código de barras"
-                android:textSize="18sp"
+                android:textSize="17sp"
                 app:cornerRadius="12dp"
                 app:icon="@drawable/ic_scan"
-                app:iconSize="32dp" />
+                app:iconSize="26dp" />
 
             <!-- Atalhos: linha 1 -->
             <LinearLayout
@@ -89,8 +89,8 @@
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardItens"
                     android:layout_width="0dp"
-                    android:layout_height="124dp"
-                    android:layout_marginEnd="6dp"
+                    android:layout_height="128dp"
+                    android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true">
@@ -99,7 +99,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:orientation="vertical"
-                        android:padding="16dp">
+                        android:padding="14dp">
 
                         <ImageView
                             android:layout_width="30dp"
@@ -118,15 +118,16 @@
                             android:layout_height="wrap_content"
                             android:text="Itens"
                             android:textAppearance="@style/TextAppearance.Almox.Nome"
-                            android:textSize="19sp" />
+                            android:textSize="18sp"
+                            android:maxLines="2" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardEntrada"
                     android:layout_width="0dp"
-                    android:layout_height="124dp"
-                    android:layout_marginStart="6dp"
+                    android:layout_height="128dp"
+                    android:layout_marginStart="8dp"
                     android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true">
@@ -135,7 +136,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:orientation="vertical"
-                        android:padding="16dp">
+                        android:padding="14dp">
 
                         <ImageView
                             android:layout_width="30dp"
@@ -154,7 +155,8 @@
                             android:layout_height="wrap_content"
                             android:text="Registrar entrada"
                             android:textAppearance="@style/TextAppearance.Almox.Nome"
-                            android:textSize="19sp" />
+                            android:textSize="18sp"
+                            android:maxLines="2" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
@@ -170,8 +172,8 @@
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardPendentes"
                     android:layout_width="0dp"
-                    android:layout_height="124dp"
-                    android:layout_marginEnd="6dp"
+                    android:layout_height="128dp"
+                    android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true">
@@ -184,7 +186,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:orientation="vertical"
-                            android:padding="16dp">
+                            android:padding="14dp">
 
                             <ImageView
                                 android:layout_width="30dp"
@@ -203,8 +205,8 @@
                                 android:layout_height="wrap_content"
                                 android:text="Requisições pendentes"
                                 android:textAppearance="@style/TextAppearance.Almox.Nome"
-                                android:maxLines="2"
-                                android:textSize="19sp" />
+                                android:textSize="18sp"
+                                android:maxLines="2" />
                         </LinearLayout>
 
                         <TextView
@@ -226,8 +228,8 @@
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardAbaixoMinimo"
                     android:layout_width="0dp"
-                    android:layout_height="124dp"
-                    android:layout_marginStart="6dp"
+                    android:layout_height="128dp"
+                    android:layout_marginStart="8dp"
                     android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true">
@@ -240,7 +242,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:orientation="vertical"
-                            android:padding="16dp">
+                            android:padding="14dp">
 
                             <ImageView
                                 android:layout_width="30dp"
@@ -259,7 +261,8 @@
                                 android:layout_height="wrap_content"
                                 android:text="Abaixo do mínimo"
                                 android:textAppearance="@style/TextAppearance.Almox.Nome"
-                                android:textSize="19sp" />
+                                android:textSize="18sp"
+                                android:maxLines="2" />
                         </LinearLayout>
 
                         <TextView

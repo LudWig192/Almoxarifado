@@ -27,7 +27,7 @@ public class RegistrarEntradaActivity extends AlmoxActivity {
         qtyTil = findViewById(R.id.tilQuantidade);
         findViewById(R.id.btnEscolherItem).setOnClickListener(v -> choose());
         findViewById(R.id.btnMenos).setOnClickListener(v -> qty.setText(String.valueOf(Math.max(1, number() - 1))));
-        findViewById(R.id.btnMais).setOnClickListener(v -> qty.setText(String.valueOf(number() + 1)));
+        findViewById(R.id.btnMais).setOnClickListener(v -> qty.setText(String.valueOf(Math.min(LIMITE_QUANTIDADE, number() + 1))));
         findViewById(R.id.btnRegistrar).setOnClickListener(v -> save());
         if (b != null) {
             codigo = b.getString("codigo", codigo);
@@ -39,11 +39,8 @@ public class RegistrarEntradaActivity extends AlmoxActivity {
     }
 
     int number() {
-        try {
-            return Integer.parseInt(qty.getText().toString());
-        } catch (Exception e) {
-            return 1;
-        }
+        Integer valor = parseNumero(qty.getText().toString(), 1);
+        return valor == null ? 1 : valor;
     }
 
     void choose() {
@@ -60,12 +57,9 @@ public class RegistrarEntradaActivity extends AlmoxActivity {
     }
 
     void save() {
-        int n;
-        try {
-            n = Integer.parseInt(qty.getText().toString().trim());
-            if (n < 1) throw new Exception();
-        } catch (Exception e) {
-            qtyTil.setError("Informe uma quantidade maior que zero.");
+        Integer n = parseNumero(qty.getText().toString(), 1);
+        if (n == null) {
+            qtyTil.setError("Informe uma quantidade entre 1 e 1.000.000.");
             return;
         }
         if (codigo == null) {

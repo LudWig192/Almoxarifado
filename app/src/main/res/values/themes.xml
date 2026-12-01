@@ -145,23 +145,23 @@
     <style name="TextAppearance.Almox.TituloGrande">
         <item name="android:fontFamily">sans-serif-condensed</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textSize">44sp</item>
+        <item name="android:textSize">36sp</item>
     </style>
     <style name="TextAppearance.Almox.Titulo">
         <item name="android:fontFamily">sans-serif-condensed</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textSize">26sp</item>
+        <item name="android:textSize">25sp</item>
     </style>
     <style name="TextAppearance.Almox.Secao">
         <item name="android:fontFamily">sans-serif-condensed</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textSize">19sp</item>
+        <item name="android:textSize">18sp</item>
         <item name="android:textColor">@color/aco</item>
     </style>
     <style name="TextAppearance.Almox.Nome">
         <item name="android:fontFamily">sans-serif-condensed</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textSize">19sp</item>
+        <item name="android:textSize">18sp</item>
     </style>
     <style name="TextAppearance.Almox.Corpo">
         <item name="android:textSize">16sp</item>
@@ -182,7 +182,7 @@
         <item name="android:textSize">22sp</item>
     </style>
     <style name="TextAppearance.Almox.Botao">
-        <item name="android:textSize">17sp</item>
+        <item name="android:textSize">16sp</item>
         <item name="android:textStyle">bold</item>
     </style>
     <style name="TextAppearance.Almox.Chip">
@@ -192,7 +192,7 @@
     <style name="TextAppearance.Almox.Toolbar">
         <item name="android:fontFamily">sans-serif-condensed</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textSize">26sp</item>
+        <item name="android:textSize">22sp</item>
         <item name="android:textColor">@color/branco</item>
     </style>
 </resources>

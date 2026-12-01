@@ -148,43 +148,32 @@ Em **Firestore Database → Regras**:
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-
     function logado() { return request.auth != null; }
     function perfil() {
       return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.perfil;
     }
-    function almox() { return logado() && perfil() == 'ALMOXARIFE'; }
-    function solic() { return logado() && perfil() == 'SOLICITANTE'; }
+    function almoxarife() { return logado() && perfil() == 'ALMOXARIFE'; }
+    function solicitante() { return logado() && perfil() == 'SOLICITANTE'; }
 
     match /usuarios/{uid} {
       allow read: if logado() && request.auth.uid == uid;
       allow create: if logado() && request.auth.uid == uid
                     && !('perfil' in request.resource.data);
-      allow update, delete: if false;
     }
-
-    match /itens/{codigo} {
-      allow read: if almox() || solic();
-      allow create, update: if almox() && request.resource.data.saldo >= 0;
-      allow delete: if false;
+    match /itens/{id} {
+      allow read: if almoxarife() || solicitante();
+      allow create, update: if almoxarife();
     }
-
-    match /movimentos/{id} {
-      allow read: if almox();
-      allow create: if almox() && request.resource.data.quantidade > 0
-                    && request.resource.data.uid == request.auth.uid;
-      allow update, delete: if false;
-    }
-
     match /requisicoes/{id} {
-      allow read: if almox() || (solic() && resource.data.solicitanteUid == request.auth.uid);
-      allow create: if solic()
+      allow read: if almoxarife()
+                  || (solicitante() && resource.data.solicitanteUid == request.auth.uid);
+      allow create: if solicitante()
                     && request.resource.data.solicitanteUid == request.auth.uid
                     && request.resource.data.status == 'PENDENTE';
-      allow update: if almox()
-                    && resource.data.status == 'PENDENTE'
-                    && request.resource.data.status == 'ATENDIDA';
-      allow delete: if false;
+      allow update: if almoxarife();
+    }
+    match /movimentos/{id} {
+      allow read, create: if almoxarife();
     }
   }
 }

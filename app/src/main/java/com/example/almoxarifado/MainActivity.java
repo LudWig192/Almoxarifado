@@ -15,7 +15,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        AppData.RepositoryProvider.AUTH.restaurarSessao(new AppData.Callback<AppData.Usuario>() {
+        AppData.RepositoryProvider.AUTH.restaurar(new AppData.Callback<AppData.Usuario>() {
             @Override
             public void ok(AppData.Usuario usuario) {
                 if (usuario == null) {

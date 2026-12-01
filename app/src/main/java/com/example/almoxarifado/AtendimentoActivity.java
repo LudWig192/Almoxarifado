@@ -27,8 +27,8 @@ public class AtendimentoActivity extends AlmoxActivity {
                     concluir.run();
                     if (mensagem.startsWith("Saldo insuficiente|")) {
                         String[] p = mensagem.split("\\|", 2);
-                        ((TextView) findViewById(R.id.tvErroTitulo)).setText(p[0]);
-                        ((TextView) findViewById(R.id.tvErroMensagem)).setText(p[1]);
+                        ((TextView) findViewById(R.id.tvErroTitulo)).setText("Saldo insuficiente");
+                        ((TextView) findViewById(R.id.tvErroMensagem)).setText(p.length > 1 ? p[1] : "Registre uma entrada antes de atender.");
                         View c = findViewById(R.id.cardErro);
                         c.setVisibility(View.VISIBLE);
                         handler.removeCallbacksAndMessages(null);
